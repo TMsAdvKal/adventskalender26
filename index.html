@@ -15,6 +15,7 @@ h1 { color:#f2b84b; font-weight:normal; font-size:clamp(30px,9vw,42px); margin:4
 .luke { position:relative; aspect-ratio:1/1; border-radius:14px; background:#2f3a63; display:flex; align-items:center; justify-content:center;
   font-size:30px; color:#9fb3d9; text-decoration:none; border:2px solid #3d4a7a; }
 .luke i { position:absolute; right:6px; bottom:4px; font-size:14px; font-style:normal; opacity:.5; }
+.luke .gave { position:absolute; right:5px; top:3px; font-size:19px; font-style:normal; filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
 .luke.aapen { background:#c0392b; color:#fff; border-color:#e8705f; box-shadow:0 4px 0 #8d2a20; }
 .luke.aapen:active { transform:translateY(3px); box-shadow:0 1px 0 #8d2a20; }
 .luke.stor { grid-column:span 2; aspect-ratio:auto; }
@@ -27,7 +28,7 @@ h1 { color:#f2b84b; font-weight:normal; font-size:clamp(30px,9vw,42px); margin:4
 <div id="info"></div>
 <div id="luker"></div>
 </div>
-<script>window.NK_DOORS = [1, 2, 3]; window.NK_BONUS = [["othello", "Juleothello"], ["titt", "Titt-tei!"]];</script>
+<script>window.NK_DOORS = [1, 2, 3]; window.NK_BONUS = [["othello", "Juleothello"], ["titt", "Titt-tei!"]]; window.NK_GIFT = [1, 3, 4, 5, 6, 7, 8, 11, 14, 18];</script>
 <script>
 (function () {
   var open = window.NK_DOORS || [];
@@ -35,13 +36,16 @@ h1 { color:#f2b84b; font-weight:normal; font-size:clamp(30px,9vw,42px); margin:4
   function oslo() { try { var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(now);
       var o = {}; p.forEach(function (x) { o[x.type] = x.value; }); return o; } catch (e) { return null; } }
   var g = document.getElementById("luker"); if (!g) return;
+  var gift = window.NK_GIFT || [];   // owner 3 Dec (as in the boys' calendars): present on every door, open or closed, that brings a surprise game
   var order = [7,15,3,21,11,1,18,9,24,5,13,20,2,16,10,23,6,12,19,4,22,8,14,17];
   order.forEach(function (d) {
     var a = document.createElement(open.indexOf(d) >= 0 ? "a" : "div");
     a.className = "luke" + (open.indexOf(d) >= 0 ? " aapen" : "") + (d === 24 ? " stor" : "");
     a.innerHTML = "<span>" + d + "</span>";
-    if (open.indexOf(d) >= 0) { a.href = "luke/" + (d < 10 ? "0" + d : d) + ".html"; a.setAttribute("aria-label", "Luke " + d); }
-    else { a.setAttribute("aria-label", "Luke " + d + " er ikke åpen ennå"); a.innerHTML += "<i>🐾</i>"; }
+    var gv = gift.indexOf(d) >= 0, gl = gv ? ", med overraskelsesspill" : "";
+    if (open.indexOf(d) >= 0) { a.href = "luke/" + (d < 10 ? "0" + d : d) + ".html"; a.setAttribute("aria-label", "Luke " + d + gl); }
+    else { a.setAttribute("aria-label", "Luke " + d + " er ikke åpen ennå" + gl); a.innerHTML += "<i>🐾</i>"; }
+    if (gv) a.innerHTML += "<em class='gave'>🎁</em>";
     g.appendChild(a);
   });
   (window.NK_BONUS || []).forEach(function (b) {
