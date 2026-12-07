@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2440"><meta name="robots" content="noindex, nofollow">
+<title>Overraskelse – Juleyatzy</title>
+<style>@font-face { font-family: "Patrick Hand"; src: url("../fonts/PatrickHand-Regular.ttf") format("truetype"); font-display: swap; }
+:root { --bg:#1d2440; --card:#fff6e6; --ink:#2b2420; --accent:#f2b84b; --soft:#9fb3d9; --red:#c0392b; }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink);
+  font-family:"Patrick Hand","Chalkboard SE","Comic Sans MS",system-ui,sans-serif; }
+.wrap { max-width:480px; margin:0 auto; padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+header { display:flex; align-items:center; gap:10px; color:#fdf6e3; margin-bottom:8px; }
+.dato { background:var(--red); color:#fff; border-radius:12px; padding:4px 10px; text-align:center; line-height:1; min-width:58px; }
+.dato b { display:block; font-size:28px; } .dato span { font-size:14px; }
+header h1 { font-size:24px; margin:0; font-weight:normal; line-height:1.1; flex:1; }
+.knapp { font:inherit; border:0; border-radius:14px; min-width:44px; min-height:44px; cursor:pointer; touch-action:manipulation; }
+#lyd { background:#2f3a63; color:#fff; font-size:20px; }
+.scene { position:relative; border-radius:18px; overflow:hidden; background:#000; box-shadow:0 6px 24px rgba(0,0,0,.4);
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+.scene svg { display:block; width:100%; height:auto; }
+#start { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); background:var(--accent); color:var(--ink);
+  font-size:24px; padding:10px 22px; box-shadow:0 4px 0 #b9862b; }
+#start:active { transform:translateX(-50%) translateY(3px); box-shadow:0 1px 0 #b9862b; }
+#igjen { position:absolute; right:10px; bottom:10px; background:rgba(255,246,230,.9); color:var(--ink); font-size:18px; padding:4px 12px; display:none; }
+.tekst { background:var(--card); border-radius:18px; padding:16px 18px; margin-top:14px; font-size:20px; line-height:1.35;
+  display:none; }
+.tekst.vis { display:block; animation:inn .8s ease-out both; }
+.visdom { background:#2f3a63; color:#fdf6e3; border-radius:18px; padding:16px 18px; margin-top:12px; font-size:21px; line-height:1.35;
+  display:none; }
+.visdom.vis { display:block; animation:inn .8s .4s ease-out both; }
+@keyframes inn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.visdom h2 { margin:0 0 6px; font-size:18px; font-weight:normal; color:var(--accent); letter-spacing:.5px; }
+.hint { color:var(--soft); text-align:center; font-size:17px; margin-top:10px; }
+a.tilbake { color:var(--soft); display:inline-block; margin-top:16px; font-size:18px; min-height:44px; line-height:44px; }
+.zz { animation:zz 2.6s ease-in-out infinite; } .zz2 { animation-delay:1.3s; }
+@keyframes zz { 0% { opacity:0; transform:translate(0,0); } 30% { opacity:1; } 100% { opacity:0; transform:translate(14px,-26px); } }
+.glow { animation:glow 3s ease-in-out infinite; } @keyframes glow { 50% { opacity:.55; } }
+.flame { transform-box:fill-box; transform-origin:50% 100%; animation:flame .5s ease-in-out infinite alternate; }
+@keyframes flame { to { transform:scale(.85,1.12) skewX(4deg); } }
+@media (prefers-reduced-motion: reduce) { .zz,.glow,.flame,.tekst.vis,.visdom.vis { animation:none; } }
+.trykk { cursor:pointer; } .scene svg { touch-action:manipulation; } #snakk { cursor:pointer; } #igjen { display:none !important; }</style></head>
+<body><div class="wrap">
+<header><div class="dato"><b>🎁</b><span>ekstra</span></div><h1>Juleyatzy</h1>
+<button class="knapp" id="lyd" aria-label="Lyd">🔊</button></header>
+<div class="scene"><svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Juleyatzy: terningspill for 2 til 4 spillere"><defs><symbol id="ch-noffe" viewBox="-138 -240 225 248"><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#2b2420" stroke-width="22.4" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#8c7a68" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#4b3f36" stroke-width="16" fill="none" stroke-dasharray="7 9" stroke-linecap="butt"/><clipPath id="nf48"><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z"/></clipPath><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="#fbf8f2"/><g clip-path="url(#nf48)"><path d="M-90 -150 L10 -150 Q-14 -110 -18 -60 Q-20 -20 -6 10 L-90 10Z" fill="#8c7a68"/><path d="M-90 -120 Q-50 -130 -14 -124" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -102 Q-50 -112 -14 -106" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -84 Q-50 -94 -14 -88" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -66 Q-50 -76 -14 -70" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -48 Q-50 -58 -14 -52" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -30 Q-50 -40 -20 -34" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -12 Q-50 -22 -20 -16" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="-28" rx="11" ry="13" fill="#4b3f36" opacity=".85"/></g><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-50 -10 Q-58 -56 -20 -62" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 -84 Q20 -40 18 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M18 -84 Q20 -40 18 -6" stroke="#fbf8f2" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="23" cy="-4" rx="13" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.6"/><path d="M20 -7 l0 5 M26 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M38 -84 Q40 -40 38 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M38 -84 Q40 -40 38 -6" stroke="#fbf8f2" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="43" cy="-4" rx="13" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.6"/><path d="M40 -7 l0 5 M46 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M14 -118 Q30 -100 22 -86 Q34 -92 44 -84" stroke="#2b2420" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(18 -168) rotate(0) scale(0.78 0.78)"><path d="M-38 -40 Q-52 -82 -60 -86 Q-70 -55 -66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-44 -40 Q-54 -70 -59 -74 Q-64 -52 -61 -26 Z" fill="#e9a3a5"/><path d="M-50 -42 l-6 -16 M-56 -38 l-4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M38 -40 Q52 -82 60 -86 Q70 -55 66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M44 -40 Q54 -70 59 -74 Q64 -52 61 -26 Z" fill="#e9a3a5"/><path d="M50 -42 l6 -16 M56 -38 l4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="#fbf8f2" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M6 -59 Q30 -60 55 -40 Q66 -18 63 6 Q50 14 34 12 Q14 8 10 -6 Q7 -30 6 -59Z" fill="#8c7a68"/><path d="M14 -46 q10 4 22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -36 q10 4 22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -26 q10 4 22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 -6 q8 2 14 0 M46 4 q8 2 15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -59 Q-30 -60 -55 -40 Q-66 -18 -63 6 Q-50 14 -34 12 Q-14 8 -10 -6 Q-7 -30 -6 -59Z" fill="#8c7a68"/><path d="M-14 -46 q-10 4 -22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -36 q-10 4 -22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -26 q-10 4 -22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-48 -6 q-8 2 -14 0 M-46 4 q-8 2 -15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-60 36 l-8 6 l10 0 M60 36 l8 6 l-10 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M-32 3 Q-22 -9 -12 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M12 3 Q22 -9 32 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="22" rx="12" ry="9" fill="#b98a5c" opacity=".55"/><ellipse cx="9" cy="23" rx="7" ry="6" fill="#b98a5c" opacity=".35"/><path d="M-7 14 Q0 11 7 14 Q4 20 0 22 Q-4 20 -7 14Z" fill="#c98676" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 22 L0 27" stroke="#2b2420" stroke-width="2.4"/><path d="M-10 27 Q-5 33 0 28 Q5 33 10 27" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-18 22 Q-50 12 -84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 27 Q-50 23 -84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 32 Q-50 35 -84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 22 Q50 12 84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 27 Q50 23 84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 32 Q50 35 84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/></g></symbol><symbol id="ch-loaf" viewBox="-123 -161 246 179"><ellipse cx="0" cy="2" rx="120" ry="10" fill="#000" opacity=".10"/><path d="M100 -10 Q70 6 34 4" stroke="#2b2420" stroke-width="21.4" fill="none" stroke-linecap="round"/><path d="M100 -10 Q70 6 34 4" stroke="#8c7a68" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M100 -10 Q70 6 34 4" stroke="#4b3f36" stroke-width="15" fill="none" stroke-dasharray="7 9" stroke-linecap="butt"/><clipPath id="nf49"><path d="M-112 -4 Q-126 -96 -40 -112 Q0 -118 40 -112 Q126 -96 112 -4 Q0 10 -112 -4Z"/></clipPath><path d="M-112 -4 Q-126 -96 -40 -112 Q0 -118 40 -112 Q126 -96 112 -4 Q0 10 -112 -4Z" fill="#fbf8f2"/><g clip-path="url(#nf49)"><path d="M-140 -130 L140 -130 L140 -10 Q110 -60 66 -76 L-66 -76 Q-110 -60 -140 -10Z" fill="#8c7a68"/><path d="M-112 -122 Q-104 -96 -110 -42" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-80 -122 Q-72 -96 -78 -50" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-48 -122 Q-40 -96 -46 -58" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-16 -122 Q-8 -96 -14 -66" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M16 -122 Q24 -96 18 -66" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 -122 Q56 -96 50 -58" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 -122 Q88 -96 82 -50" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M112 -122 Q120 -96 114 -42" stroke="#4b3f36" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="86" cy="-28" rx="13" ry="12" fill="#4b3f36" opacity=".85"/></g><path d="M-112 -4 Q-126 -96 -40 -112 Q0 -118 40 -112 Q126 -96 112 -4 Q0 10 -112 -4Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-36 -3 q9 -9 18 0 M18 -3 q9 -9 18 0" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(0 -86) rotate(0) scale(0.82 0.82)"><path d="M-38 -40 Q-52 -82 -60 -86 Q-70 -55 -66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-44 -40 Q-54 -70 -59 -74 Q-64 -52 -61 -26 Z" fill="#e9a3a5"/><path d="M-50 -42 l-6 -16 M-56 -38 l-4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M38 -40 Q52 -82 60 -86 Q70 -55 66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M44 -40 Q54 -70 59 -74 Q64 -52 61 -26 Z" fill="#e9a3a5"/><path d="M50 -42 l6 -16 M56 -38 l4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="#fbf8f2" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M6 -59 Q30 -60 55 -40 Q66 -18 63 6 Q50 14 34 12 Q14 8 10 -6 Q7 -30 6 -59Z" fill="#8c7a68"/><path d="M14 -46 q10 4 22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -36 q10 4 22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -26 q10 4 22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 -6 q8 2 14 0 M46 4 q8 2 15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -59 Q-30 -60 -55 -40 Q-66 -18 -63 6 Q-50 14 -34 12 Q-14 8 -10 -6 Q-7 -30 -6 -59Z" fill="#8c7a68"/><path d="M-14 -46 q-10 4 -22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -36 q-10 4 -22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -26 q-10 4 -22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-48 -6 q-8 2 -14 0 M-46 4 q-8 2 -15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-60 36 l-8 6 l10 0 M60 36 l8 6 l-10 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M-32 3 Q-22 -9 -12 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M12 3 Q22 -9 32 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="22" rx="12" ry="9" fill="#b98a5c" opacity=".55"/><ellipse cx="9" cy="23" rx="7" ry="6" fill="#b98a5c" opacity=".35"/><path d="M-7 14 Q0 11 7 14 Q4 20 0 22 Q-4 20 -7 14Z" fill="#c98676" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 22 L0 27" stroke="#2b2420" stroke-width="2.4"/><path d="M-10 27 Q-5 33 0 28 Q5 33 10 27" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-18 22 Q-50 12 -84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 27 Q-50 23 -84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 32 Q-50 35 -84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 22 Q50 12 84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 27 Q50 23 84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 32 Q50 35 84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/></g></symbol><symbol id="ch-astro" viewBox="-138 -251 235 259"><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#2b2420" stroke-width="22.4" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#8c7a68" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#4b3f36" stroke-width="16" fill="none" stroke-dasharray="7 9" stroke-linecap="butt"/><clipPath id="nf50"><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z"/></clipPath><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="#fbf8f2"/><g clip-path="url(#nf50)"><path d="M-90 -150 L10 -150 Q-14 -110 -18 -60 Q-20 -20 -6 10 L-90 10Z" fill="#8c7a68"/><path d="M-90 -120 Q-50 -130 -14 -124" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -102 Q-50 -112 -14 -106" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -84 Q-50 -94 -14 -88" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -66 Q-50 -76 -14 -70" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -48 Q-50 -58 -14 -52" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -30 Q-50 -40 -20 -34" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -12 Q-50 -22 -20 -16" stroke="#4b3f36" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="-28" rx="11" ry="13" fill="#4b3f36" opacity=".85"/></g><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-50 -10 Q-58 -56 -20 -62" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 -84 Q20 -40 18 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M18 -84 Q20 -40 18 -6" stroke="#fbf8f2" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="23" cy="-4" rx="13" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.6"/><path d="M20 -7 l0 5 M26 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M38 -84 Q40 -40 38 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M38 -84 Q40 -40 38 -6" stroke="#fbf8f2" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="43" cy="-4" rx="13" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.6"/><path d="M40 -7 l0 5 M46 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M14 -118 Q30 -100 22 -86 Q34 -92 44 -84" stroke="#2b2420" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(18 -168) rotate(0) scale(0.78 0.78)"><path d="M-38 -40 Q-52 -82 -60 -86 Q-70 -55 -66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-44 -40 Q-54 -70 -59 -74 Q-64 -52 -61 -26 Z" fill="#e9a3a5"/><path d="M-50 -42 l-6 -16 M-56 -38 l-4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M38 -40 Q52 -82 60 -86 Q70 -55 66 -18 Z" fill="#8c7a68" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M44 -40 Q54 -70 59 -74 Q64 -52 61 -26 Z" fill="#e9a3a5"/><path d="M50 -42 l6 -16 M56 -38 l4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="#fbf8f2" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M6 -59 Q30 -60 55 -40 Q66 -18 63 6 Q50 14 34 12 Q14 8 10 -6 Q7 -30 6 -59Z" fill="#8c7a68"/><path d="M14 -46 q10 4 22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -36 q10 4 22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -26 q10 4 22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 -6 q8 2 14 0 M46 4 q8 2 15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -59 Q-30 -60 -55 -40 Q-66 -18 -63 6 Q-50 14 -34 12 Q-14 8 -10 -6 Q-7 -30 -6 -59Z" fill="#8c7a68"/><path d="M-14 -46 q-10 4 -22 2" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -36 q-10 4 -22 3" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -26 q-10 4 -22 4" stroke="#4b3f36" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-48 -6 q-8 2 -14 0 M-46 4 q-8 2 -15 1" stroke="#4b3f36" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-60 36 l-8 6 l10 0 M60 36 l8 6 l-10 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M-32 3 Q-22 -9 -12 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M12 3 Q22 -9 32 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="22" rx="12" ry="9" fill="#b98a5c" opacity=".55"/><ellipse cx="9" cy="23" rx="7" ry="6" fill="#b98a5c" opacity=".35"/><path d="M-7 14 Q0 11 7 14 Q4 20 0 22 Q-4 20 -7 14Z" fill="#c98676" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 22 L0 27" stroke="#2b2420" stroke-width="2.4"/><path d="M-10 27 Q-5 33 0 28 Q5 33 10 27" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-18 22 Q-50 12 -84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 27 Q-50 23 -84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 32 Q-50 35 -84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 22 Q50 12 84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 27 Q50 23 84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 32 Q50 35 84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/></g><g transform="translate(18 -168) rotate(0) scale(0.78 0.78)"><circle cx="0" cy="-4" r="96" fill="#cfe8ff" fill-opacity=".28" stroke="#2b2420" stroke-width="3.2"/><path d="M-62 -66 Q-40 -86 -10 -90" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-92 30 Q0 70 92 30 L86 62 Q0 100 -86 62Z" fill="#e8ecf2" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><circle cx="-50" cy="64" r="5" fill="#e85a4f" stroke="#2b2420" stroke-width="1.8"/><circle cx="50" cy="64" r="5" fill="#59b36a" stroke="#2b2420" stroke-width="1.8"/></g></symbol><symbol id="ch-tre" viewBox="-115 -214 204 224"><path d="M-36 -14 Q-92 -8 -100 -38 Q-104 -58 -88 -64" stroke="#2b2420" stroke-width="22.4" fill="none" stroke-linecap="round"/><path d="M-36 -14 Q-92 -8 -100 -38 Q-104 -58 -88 -64" stroke="#8c7a68" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-36 -14 Q-92 -8 -100 -38 Q-104 -58 -88 -64" stroke="#4b3f36" stroke-width="16" fill="none" stroke-dasharray="7 9" stroke-linecap="butt"/><path d="M-14 -168 L-26 -206 L-36 -166Z" fill="#8c7a68" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M-19 -170 L-26 -194 L-32 -170Z" fill="#e9a3a5"/><path d="M14 -168 L26 -206 L36 -166Z" fill="#8c7a68" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 -170 L26 -194 L32 -170Z" fill="#e9a3a5"/><path d="M0 -196 L44 -128 Q0 -116 -44 -128Z" fill="#2f7a4a" stroke="#2b2420" stroke-width="2.8" stroke-linejoin="round"/><path d="M-34 -130 Q0 -122 34 -130" stroke="#4f9a63" stroke-width="3" fill="none"/><path d="M0 -156 L64 -74 Q0 -62 -64 -74Z" fill="#2f7a4a" stroke="#2b2420" stroke-width="2.8" stroke-linejoin="round"/><path d="M-54 -76 Q0 -68 54 -76" stroke="#4f9a63" stroke-width="3" fill="none"/><path d="M0 -112 L84 -10 Q0 2 -84 -10Z" fill="#2f7a4a" stroke="#2b2420" stroke-width="2.8" stroke-linejoin="round"/><path d="M-74 -12 Q0 -4 74 -12" stroke="#4f9a63" stroke-width="3" fill="none"/><path transform="translate(0 -198)" d="M0 -12 L4 -4 L12 -4 L5 2 L8 11 L0 5 L-8 11 L-5 2 L-12 -4 L-4 -4Z" fill="#f6cf4a" stroke="#2b2420" stroke-width="2" stroke-linejoin="round"/><circle cx="-20" cy="-140" r="7" fill="#c8343a" stroke="#2b2420" stroke-width="2"/><circle cx="-22" cy="-142" r="2" fill="#fff" opacity=".7"/><circle cx="34" cy="-60" r="7" fill="#3a7fd0" stroke="#2b2420" stroke-width="2"/><circle cx="32" cy="-62" r="2" fill="#fff" opacity=".7"/><circle cx="-50" cy="-36" r="7" fill="#f2c14e" stroke="#2b2420" stroke-width="2"/><circle cx="-52" cy="-38" r="2" fill="#fff" opacity=".7"/><circle cx="10" cy="-30" r="7" fill="#e85a7a" stroke="#2b2420" stroke-width="2"/><circle cx="8" cy="-32" r="2" fill="#fff" opacity=".7"/><ellipse cx="2" cy="-104" rx="30" ry="15" fill="#1f4a2e" stroke="#2b2420" stroke-width="2"/><ellipse cx="-11" cy="-104" rx="7.5" ry="8.5" fill="#bcc25a" stroke="#2b2420" stroke-width="2"/><ellipse cx="-9" cy="-103" rx="2.2" ry="5.5" fill="#2b2420"/><ellipse cx="15" cy="-104" rx="7.5" ry="8.5" fill="#bcc25a" stroke="#2b2420" stroke-width="2"/><ellipse cx="17" cy="-103" rx="2.2" ry="5.5" fill="#2b2420"/><ellipse cx="-16" cy="-2" rx="12" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.4"/><ellipse cx="16" cy="-2" rx="12" ry="7" fill="#fbf8f2" stroke="#2b2420" stroke-width="2.4"/></symbol><symbol id="ch-frode" viewBox="-145 -240 252 254"><polygon points="75.8,-78.0 59.6,-67.0 71.6,-51.5 52.8,-46.0 59.4,-27.5 39.8,-28.2 40.5,-8.6 22.0,-15.2 16.5,3.6 1.0,-8.4 -10.0,7.8 -21.0,-8.4 -36.5,3.6 -42.0,-15.2 -60.5,-8.6 -59.8,-28.2 -79.4,-27.5 -72.8,-46.0 -91.6,-51.5 -79.6,-67.0 -95.8,-78.0 -79.6,-89.0 -91.6,-104.5 -72.8,-110.0 -79.4,-128.5 -59.8,-127.8 -60.5,-147.4 -42.0,-140.8 -36.5,-159.6 -21.0,-147.6 -10.0,-163.8 1.0,-147.6 16.5,-159.6 22.0,-140.8 40.5,-147.4 39.8,-127.8 59.4,-128.5 52.8,-110.0 71.6,-104.5 59.6,-89.0" fill="#a4a4ab" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><g transform="translate(18 -160) rotate(0) scale(0.78 0.78)"><polygon points="108.0,0.0 83.9,9.3 104.3,23.6 78.2,27.3 93.5,45.6 67.1,43.5 76.4,64.5 51.5,56.7 54.0,79.0 32.4,66.0 28.0,88.1 11.0,70.8 0.0,91.2 -11.0,70.8 -28.0,88.1 -32.4,66.0 -54.0,79.0 -51.5,56.7 -76.4,64.5 -67.1,43.5 -93.5,45.6 -78.2,27.3 -104.3,23.6 -83.9,9.3 -108.0,0.0 -83.9,-9.3 -104.3,-23.6 -78.2,-27.3 -93.5,-45.6 -67.1,-43.5 -76.4,-64.5 -51.5,-56.7 -54.0,-79.0 -32.4,-66.0 -28.0,-88.1 -11.0,-70.8 -0.0,-91.2 11.0,-70.8 28.0,-88.1 32.4,-66.0 54.0,-79.0 51.5,-56.7 76.4,-64.5 67.1,-43.5 93.5,-45.6 78.2,-27.3 104.3,-23.6 83.9,-9.3" fill="#a4a4ab" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/></g><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#2b2420" stroke-width="36.4" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#a4a4ab" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-48 -8 Q-112 -4 -122 -28 Q-128 -48 -108 -54" stroke="#8a8a92" stroke-width="30" fill="none" stroke-dasharray="7 9" stroke-linecap="butt"/><clipPath id="nf51"><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z"/></clipPath><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="#c9c9d0"/><g clip-path="url(#nf51)"><path d="M-90 -150 L10 -150 Q-14 -110 -18 -60 Q-20 -20 -6 10 L-90 10Z" fill="#a4a4ab"/><path d="M-90 -120 Q-50 -130 -14 -124" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -102 Q-50 -112 -14 -106" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -84 Q-50 -94 -14 -88" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -66 Q-50 -76 -14 -70" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -48 Q-50 -58 -14 -52" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -30 Q-50 -40 -20 -34" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-90 -12 Q-50 -22 -20 -16" stroke="#8a8a92" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="12" cy="-28" rx="11" ry="13" fill="#8a8a92" opacity=".85"/></g><path d="M-62 -4 Q-82 -60 -56 -104 Q-34 -138 6 -142 Q40 -140 52 -110 Q60 -80 50 -40 Q46 -12 36 -2 Q-10 6 -62 -4Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-50 -10 Q-58 -56 -20 -62" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 -84 Q20 -40 18 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M18 -84 Q20 -40 18 -6" stroke="#c9c9d0" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="23" cy="-4" rx="13" ry="7" fill="#c9c9d0" stroke="#2b2420" stroke-width="2.6"/><path d="M20 -7 l0 5 M26 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M38 -84 Q40 -40 38 -6" stroke="#2b2420" stroke-width="21.4" stroke-linecap="round" fill="none"/><path d="M38 -84 Q40 -40 38 -6" stroke="#c9c9d0" stroke-width="15" stroke-linecap="round" fill="none"/><ellipse cx="43" cy="-4" rx="13" ry="7" fill="#c9c9d0" stroke="#2b2420" stroke-width="2.6"/><path d="M40 -7 l0 5 M46 -7 l0 5" stroke="#2b2420" stroke-width="1.6"/><path d="M14 -118 Q30 -100 22 -86 Q34 -92 44 -84" stroke="#2b2420" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(18 -168) rotate(0) scale(0.78 0.78)"><path d="M-38 -40 Q-52 -82 -60 -86 Q-70 -55 -66 -18 Z" fill="#a4a4ab" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-44 -40 Q-54 -70 -59 -74 Q-64 -52 -61 -26 Z" fill="#e9a3a5"/><path d="M-50 -42 l-6 -16 M-56 -38 l-4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M38 -40 Q52 -82 60 -86 Q70 -55 66 -18 Z" fill="#a4a4ab" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M44 -40 Q54 -70 59 -74 Q64 -52 61 -26 Z" fill="#e9a3a5"/><path d="M50 -42 l6 -16 M56 -38 l4 -12" stroke="#fff" stroke-width="1.4" opacity=".8"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="#c9c9d0" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M6 -59 Q30 -60 55 -40 Q66 -18 63 6 Q50 14 34 12 Q14 8 10 -6 Q7 -30 6 -59Z" fill="#a4a4ab"/><path d="M14 -46 q10 4 22 2" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -36 q10 4 22 3" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 -26 q10 4 22 4" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M48 -6 q8 2 14 0 M46 4 q8 2 15 1" stroke="#8a8a92" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-6 -59 Q-30 -60 -55 -40 Q-66 -18 -63 6 Q-50 14 -34 12 Q-14 8 -10 -6 Q-7 -30 -6 -59Z" fill="#a4a4ab"/><path d="M-14 -46 q-10 4 -22 2" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -36 q-10 4 -22 3" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-14 -26 q-10 4 -22 4" stroke="#8a8a92" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-48 -6 q-8 2 -14 0 M-46 4 q-8 2 -15 1" stroke="#8a8a92" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-62 -12 Q-66 -56 0 -60 Q66 -56 62 -12 Q74 18 60 36 Q40 62 0 62 Q-40 62 -60 36 Q-74 18 -62 -12Z" fill="none" stroke="#2b2420" stroke-width="3.2" stroke-linejoin="round"/><path d="M-60 36 l-8 6 l10 0 M60 36 l8 6 l-10 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M-32 3 Q-22 -9 -12 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M12 3 Q22 -9 32 3" stroke="#2b2420" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="22" rx="12" ry="9" fill="#d8d8de" opacity=".55"/><ellipse cx="9" cy="23" rx="7" ry="6" fill="#d8d8de" opacity=".35"/><path d="M-7 14 Q0 11 7 14 Q4 20 0 22 Q-4 20 -7 14Z" fill="#c98676" stroke="#2b2420" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 22 L0 27" stroke="#2b2420" stroke-width="2.4"/><path d="M-10 27 Q-5 33 0 28 Q5 33 10 27" stroke="#2b2420" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-18 22 Q-50 12 -84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 27 Q-50 23 -84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M-18 32 Q-50 35 -84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 22 Q50 12 84 10" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 27 Q50 23 84 27" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/><path d="M18 32 Q50 35 84 46" stroke="#2b2420" stroke-width="1.3" fill="none" opacity=".75"/></g></symbol><symbol id="ch-meis" viewBox="-38 -69 90 73"><path d="M22 -30 L48 -22 L44 -14 L20 -20Z" fill="#5d6f80" stroke="#2b2420" stroke-width="2" stroke-linejoin="round"/><ellipse cx="4" cy="-26" rx="26" ry="20" fill="#f2d24a" stroke="#2b2420" stroke-width="2.4"/><path d="M-4 -40 Q20 -46 28 -26 Q18 -16 0 -20Z" fill="#7f9a6a" stroke="#2b2420" stroke-width="2"/><path d="M6 -30 Q18 -30 24 -22" stroke="#5d6f80" stroke-width="3" fill="none"/><path d="M-8 -44 L-6 -10" stroke="#1d1d1d" stroke-width="6" stroke-linecap="round"/><circle cx="-12" cy="-50" r="15" fill="#1d1d1d" stroke="#2b2420" stroke-width="2.2"/><ellipse cx="-12" cy="-46" rx="8" ry="6" fill="#fff"/><path d="M-26 -52 L-34 -49 L-26 -46Z" fill="#3a3a3a" stroke="#2b2420" stroke-width="1.4" stroke-linejoin="round"/><path d="M-22 -57 q4 2 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-2 -8 L-2 0 M-6 0 L2 0" stroke="#6b5a4a" stroke-width="2" stroke-linecap="round"/><path d="M8 -8 L8 0 M4 0 L12 0" stroke="#6b5a4a" stroke-width="2" stroke-linecap="round"/><path d="M-30 -36 Q-12 -28 6 -34 L8 -27 Q-12 -20 -30 -29Z" fill="#f2d24a" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 -30 L12 -10 L4 -8 L-2 -28Z" fill="#f2d24a" stroke="#2b2420" stroke-width="1.8" stroke-linejoin="round"/><path d="M-22 -33 l1 6 M-12 -31 l1 6 M7 -18 l-6 2" stroke="#3a7fd0" stroke-width="3"/></symbol><symbol id="ch-krake" viewBox="-38 -43 76 47"><path d="M14 -20 L34 -12 L30 -6 L12 -12Z" fill="#1c1c22" stroke="#2b2420" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="2" cy="-18" rx="18" ry="12" fill="#26262e" stroke="#2b2420" stroke-width="2"/><circle cx="-14" cy="-30" r="9" fill="#26262e" stroke="#2b2420" stroke-width="2"/><path d="M-21 -34 L-34 -36 L-22 -30 L-33 -24 L-21 -26Z" fill="#555" stroke="#2b2420" stroke-width="1.4" stroke-linejoin="round"/><circle cx="-16" cy="-32" r="2" fill="#fff"/><path d="M-2 -6 L-4 0 M6 -6 L6 0" stroke="#444" stroke-width="2"/></symbol><symbol id="ch-rampil" viewBox="-40 -161 93 169"><path d="M-16 -4 L-14 -30 M16 -4 L14 -30" stroke="#2b2420" stroke-width="9" stroke-linecap="round"/><path d="M-16 -4 L-14 -30 M16 -4 L14 -30" stroke="#3b4a6b" stroke-width="5" stroke-linecap="round"/><ellipse cx="-18" cy="-2" rx="11" ry="6" fill="#4a3324" stroke="#2b2420" stroke-width="2"/><ellipse cx="18" cy="-2" rx="11" ry="6" fill="#4a3324" stroke="#2b2420" stroke-width="2"/><path d="M-26 -30 Q-28 -66 0 -68 Q28 -66 26 -30Z" fill="#c8372d" stroke="#2b2420" stroke-width="2.6"/><path d="M-26 -34 L26 -34" stroke="#f6f3ec" stroke-width="6"/><path d="M-20 -100 Q-34 -84 -30 -62" stroke="#2b2420" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-20 -100 Q-34 -84 -30 -62" stroke="#c9772f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="6 3"/><circle cx="-30" cy="-58" r="4" fill="#2e8b57" stroke="#2b2420" stroke-width="1.6"/><path d="M20 -100 Q34 -84 30 -62" stroke="#2b2420" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M20 -100 Q34 -84 30 -62" stroke="#c9772f" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="6 3"/><circle cx="30" cy="-58" r="4" fill="#2e8b57" stroke="#2b2420" stroke-width="1.6"/><circle cx="0" cy="-90" r="24" fill="#f3c9a5" stroke="#2b2420" stroke-width="2.6"/><circle cx="-13" cy="-84" r="5" fill="#ec9a8c" opacity=".7"/><circle cx="13" cy="-84" r="5" fill="#ec9a8c" opacity=".7"/><path d="M-12 -96 q4 -4 8 0 M4 -96 q4 -4 8 0" stroke="#2b2420" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-10 -82 Q0 -70 10 -82Z" fill="#7a2f35" stroke="#2b2420" stroke-width="2"/><path d="M-26 -104 Q-6 -112 26 -104 Q14 -140 40 -150 Q4 -150 -14 -128Z" fill="#c8372d" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"/><path d="M-28 -104 Q0 -114 28 -104" stroke="#f6f3ec" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="42" cy="-150" r="7" fill="#f6f3ec" stroke="#2b2420" stroke-width="2"/></symbol><symbol id="ch-kalv" viewBox="-109 -174 186 177"><path d="M34 -60 L38 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M34 -60 L38 -6" stroke="#b07a4e" stroke-width="7" stroke-linecap="round"/><rect x="32" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M50 -60 L46 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M50 -60 L46 -6" stroke="#6b4a30" stroke-width="7" stroke-linecap="round"/><rect x="40" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M-28 -60 L-24 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M-28 -60 L-24 -6" stroke="#b07a4e" stroke-width="7" stroke-linecap="round"/><rect x="-30" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M-40 -60 L-44 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M-40 -60 L-44 -6" stroke="#6b4a30" stroke-width="7" stroke-linecap="round"/><rect x="-50" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M58 -82 Q74 -90 72 -74 Q66 -70 58 -76Z" fill="#fff" stroke="#2b2420" stroke-width="2"/><ellipse cx="6" cy="-74" rx="62" ry="30" fill="#b07a4e" stroke="#2b2420" stroke-width="3"/><path d="M-40 -60 Q6 -40 52 -60 Q30 -48 6 -48 Q-20 -48 -40 -60Z" fill="#e7d2b4"/><circle cx="0" cy="-86" r="4" fill="#f6efe2" opacity=".9"/><circle cx="20" cy="-80" r="4" fill="#f6efe2" opacity=".9"/><circle cx="-14" cy="-78" r="4" fill="#f6efe2" opacity=".9"/><circle cx="34" cy="-90" r="4" fill="#f6efe2" opacity=".9"/><circle cx="12" cy="-96" r="4" fill="#f6efe2" opacity=".9"/><path d="M-44 -86 Q-62 -110 -64 -132 L-40 -138 Q-36 -112 -24 -92Z" fill="#b07a4e" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><path d="M-50 -100 Q-56 -86 -44 -80" stroke="#e7d2b4" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-62 -116 Q-50 -108 -38 -118" stroke="#c0392b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-52" cy="-106" r="6" fill="#f2c14e" stroke="#2b2420" stroke-width="1.8"/><path d="M-50 -156 l-4 -12 M-36 -156 l4 -12" stroke="#d9c2a0" stroke-width="6" stroke-linecap="round"/><path d="M-50 -156 l-4 -12 M-36 -156 l4 -12" stroke="#2b2420" stroke-width="1.6" fill="none"/><path d="M-30 -150 Q-10 -160 -12 -146 Q-20 -140 -30 -144Z M-58 -150 Q-74 -164 -76 -150 Q-68 -142 -58 -146Z" fill="#b07a4e" stroke="#2b2420" stroke-width="2.4"/><path d="M-24 -142 Q-26 -160 -46 -160 Q-66 -158 -76 -140 L-96 -130 Q-104 -122 -96 -116 Q-80 -112 -64 -118 Q-40 -116 -28 -128Z" fill="#b07a4e" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><path d="M-94 -128 Q-82 -122 -70 -124" stroke="#e7d2b4" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-99" cy="-124" rx="7" ry="6" fill="#2b2420"/><circle cx="-101" cy="-126" r="1.8" fill="#fff" opacity=".7"/><ellipse cx="-56" cy="-142" rx="7" ry="8" fill="#2b2420"/><circle cx="-58" cy="-145" r="2.2" fill="#fff"/></symbol><symbol id="ch-rein" viewBox="-109 -221 186 224"><path d="M34 -60 L38 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M34 -60 L38 -6" stroke="#8a5a3a" stroke-width="7" stroke-linecap="round"/><rect x="32" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M50 -60 L46 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M50 -60 L46 -6" stroke="#4e3422" stroke-width="7" stroke-linecap="round"/><rect x="40" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M-28 -60 L-24 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M-28 -60 L-24 -6" stroke="#8a5a3a" stroke-width="7" stroke-linecap="round"/><rect x="-30" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M-40 -60 L-44 -6" stroke="#2b2420" stroke-width="12" stroke-linecap="round"/><path d="M-40 -60 L-44 -6" stroke="#4e3422" stroke-width="7" stroke-linecap="round"/><rect x="-50" y="-8" width="12" height="8" rx="2" fill="#2b2420"/><path d="M58 -82 Q74 -90 72 -74 Q66 -70 58 -76Z" fill="#fff" stroke="#2b2420" stroke-width="2"/><ellipse cx="6" cy="-74" rx="62" ry="30" fill="#8a5a3a" stroke="#2b2420" stroke-width="3"/><path d="M-40 -60 Q6 -40 52 -60 Q30 -48 6 -48 Q-20 -48 -40 -60Z" fill="#d9c2a0"/><path d="M-44 -86 Q-62 -110 -64 -132 L-40 -138 Q-36 -112 -24 -92Z" fill="#8a5a3a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><path d="M-50 -100 Q-56 -86 -44 -80" stroke="#d9c2a0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-62 -116 Q-50 -108 -38 -118" stroke="#c0392b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-52" cy="-106" r="6" fill="#f2c14e" stroke="#2b2420" stroke-width="1.8"/><path d="M-52 -156 Q-70 -186 -62 -214 M-60 -176 L-80 -184 M-65 -196 L-82 -206 M-56 -168 L-42 -186" stroke="#2b2420" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-52 -156 Q-70 -186 -62 -214 M-60 -176 L-80 -184 M-65 -196 L-82 -206 M-56 -168 L-42 -186" stroke="#e7d2b4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-36 -156 Q-18 -186 -26 -214 M-28 -176 L-8 -184 M-23 -196 L-6 -206 M-32 -168 L-46 -186" stroke="#2b2420" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-36 -156 Q-18 -186 -26 -214 M-28 -176 L-8 -184 M-23 -196 L-6 -206 M-32 -168 L-46 -186" stroke="#e7d2b4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-30 -150 Q-10 -160 -12 -146 Q-20 -140 -30 -144Z M-58 -150 Q-74 -164 -76 -150 Q-68 -142 -58 -146Z" fill="#8a5a3a" stroke="#2b2420" stroke-width="2.4"/><path d="M-24 -142 Q-26 -160 -46 -160 Q-66 -158 -76 -140 L-96 -130 Q-104 -122 -96 -116 Q-80 -112 -64 -118 Q-40 -116 -28 -128Z" fill="#8a5a3a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><path d="M-94 -128 Q-82 -122 -70 -124" stroke="#d9c2a0" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-99" cy="-124" rx="7" ry="6" fill="#2b2420"/><circle cx="-101" cy="-126" r="1.8" fill="#fff" opacity=".7"/><ellipse cx="-56" cy="-142" rx="5" ry="6" fill="#2b2420"/><circle cx="-58" cy="-145" r="2.2" fill="#fff"/></symbol><symbol id="ch-stjerna" viewBox="-60 -123 120 115"><g transform="translate(0 -60) rotate(0) scale(1 1)"><path d="M0.0 -58.0 L15.3 -21.0 L55.2 -17.9 L24.7 8.0 L34.1 46.9 L0.0 26.0 L-34.1 46.9 L-24.7 8.0 L-55.2 -17.9 L-15.3 -21.0Z" fill="#f6cf4a" stroke="#2b2420" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -40 L-2 -50" stroke="#fff6c8" stroke-width="4" stroke-linecap="round"/><path d="M-15 -1 q5 -7 10 0 M5 -1 q5 -7 10 0" stroke="#2b2420" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M-9 9 Q0 19 9 9Z" fill="#8a3b12" stroke="#2b2420" stroke-width="2" stroke-linejoin="round"/><ellipse cx="-20" cy="7" rx="6" ry="3.5" fill="#f08a6a" opacity=".6"/><ellipse cx="20" cy="7" rx="6" ry="3.5" fill="#f08a6a" opacity=".6"/></g></symbol><symbol id="ch-human" viewBox="-42 -92 70 96"><path d="M-20 -6 L-22 -58 Q-22 -86 2 -88 Q24 -88 24 -62 L22 -6Z" fill="#e0423a" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-21 -46 Q-40 -52 -38 -70 Q-36 -84 -24 -74" fill="#e0423a" stroke="#2a2118" stroke-width="3" stroke-linejoin="round"/><path d="M-14 -64 l6 6 6 -6 6 6 6 -6 6 6" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/><rect x="-26" y="-14" width="52" height="16" rx="7" fill="#fffaf0" stroke="#2a2118" stroke-width="2.6"/></symbol></defs><defs><filter id="lys" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.8" result="d"/><feFlood flood-color="#fffaf0"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="400" height="600" fill="#22304f"/><rect x="4" y="4" width="392" height="306" rx="12" fill="#fffdf6" stroke="#2a2118" stroke-width="2.4"/><g id="tab"></g><text id="status" x="200" y="330" text-anchor="middle" font-family="Patrick Hand" font-size="19" fill="#eef2fa"></text><g id="d0" class="trykk" role="button" aria-label="Terning 1"><g id="dt0" transform="translate(27 342)"><rect id="dr0" x="0" y="0" width="58" height="58" rx="11" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><g id="dp0"></g></g><text id="dh0" x="56" y="418" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#ffd84a" style="display:none">beholdt</text></g><g id="d1" class="trykk" role="button" aria-label="Terning 2"><g id="dt1" transform="translate(99 342)"><rect id="dr1" x="0" y="0" width="58" height="58" rx="11" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><g id="dp1"></g></g><text id="dh1" x="128" y="418" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#ffd84a" style="display:none">beholdt</text></g><g id="d2" class="trykk" role="button" aria-label="Terning 3"><g id="dt2" transform="translate(171 342)"><rect id="dr2" x="0" y="0" width="58" height="58" rx="11" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><g id="dp2"></g></g><text id="dh2" x="200" y="418" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#ffd84a" style="display:none">beholdt</text></g><g id="d3" class="trykk" role="button" aria-label="Terning 4"><g id="dt3" transform="translate(243 342)"><rect id="dr3" x="0" y="0" width="58" height="58" rx="11" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><g id="dp3"></g></g><text id="dh3" x="272" y="418" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#ffd84a" style="display:none">beholdt</text></g><g id="d4" class="trykk" role="button" aria-label="Terning 5"><g id="dt4" transform="translate(315 342)"><rect id="dr4" x="0" y="0" width="58" height="58" rx="11" fill="#fff" stroke="#2a2118" stroke-width="2.6"/><g id="dp4"></g></g><text id="dh4" x="344" y="418" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#ffd84a" style="display:none">beholdt</text></g><g id="kast" class="trykk" role="button" aria-label="Kast terningene"><rect id="kast-r" x="30" y="428" width="160" height="50" rx="16" fill="#ffd84a" stroke="#2a2118" stroke-width="2.6"/><text id="kast-t" x="110" y="460" text-anchor="middle" font-family="Patrick Hand" font-size="22" fill="#2a2118">Kast!</text></g><g id="skriv" class="trykk" role="button" aria-label="Skriv poengene" style="display:none"><rect x="210" y="428" width="160" height="50" rx="16" fill="#9fe0a8" stroke="#2a2118" stroke-width="2.6"/><text id="skriv-t" x="290" y="460" text-anchor="middle" font-family="Patrick Hand" font-size="22" fill="#2a2118">Skriv</text></g><text id="hint" x="200" y="506" text-anchor="middle" font-family="Patrick Hand" font-size="16" fill="#c9d5ea"></text><g id="aiav"></g><g id="opp" style="display:none"></g><g id="slutt" style="display:none"></g><g id="snakk" style="display:none"></g></svg>
+<button class="knapp" id="start">Start spillet</button>
+<button class="knapp" id="igjen">↻ Igjen</button></div>
+<div class="tekst"><b>Ny overraskelse: Juleyatzy!</b> Et terningspill for 2–4 spillere. Du er spiller 1. De andre kan være folk i nærheten (send telefonen rundt) eller figurer fra Noffes kalender – velg selv.<br><br>Du får tre kast per tur. <b>Trykk på terningene du vil beholde</b>, og kast resten på nytt. Til slutt trykker du på en rad i tabellen og så <b>Skriv</b>. Ni rader: Ett par, To par, Tre like, Fire like, Liten straight (1–5 = 15), Stor straight (2–6 = 20), Hus (tre like + to like), Sjanse (summen av alle) og Yatzy (fem like = 50). Passer ingen rad, må du stryke én (0 poeng).<br><br>Etter ni runder vinner den med flest poeng. Lykke til med terningene!</div>
+
+<a class="tilbake" href="../">← Til kalenderen</a>
+</div>
+<script>/* Noffe-kalender runtime: sound (WebAudio, synthesised, only after a tap), tweens, timeline, petting.
+   No external files. Exposes window.NK. */
+(function () {
+  "use strict";
+  var NK = {};
+  var store = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} } };
+  NK.muted = store.get("nk-muted") === "1";
+  var ctx = null;
+  NK.audio = function () {
+    if (NK.muted) return null;
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { ctx = new AC(); } catch (e) { return null; }
+    }
+    if (ctx.state === "suspended" && ctx.resume) { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  };
+  NK.setMuted = function (m) { NK.muted = !!m; store.set("nk-muted", m ? "1" : "0"); };
+  function noiseBuffer(c, dur) {
+    var n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function env(c, g, t, a, peak, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + rel); }
+  NK.sfx = {
+    rustle: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 7; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.09); var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 2500 + Math.random() * 3000; f.Q.value = 0.8;
+        var g = c.createGain(); env(c, g, t + k * 0.075, 0.01, 0.35, 0.07); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.075); } },
+    creak: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(180, t); o.frequency.linearRampToValueAtTime(120, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900; env(c, g, t, 0.03, 0.08, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.45); },
+    patter: function (n) { var c = NK.audio(); if (!c) return; var t = c.currentTime; n = n || 10;
+      for (var k = 0; k < n; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = 300 + (k % 2) * 60;
+        env(c, g, t + k * 0.09, 0.005, 0.12, 0.05); o.connect(g); g.connect(c.destination); o.start(t + k * 0.09); o.stop(t + k * 0.09 + 0.08); } },
+    mrrp: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(420, t); o.frequency.linearRampToValueAtTime(700, t + 0.12); o.frequency.linearRampToValueAtTime(560, t + 0.25);
+      env(c, g, t, 0.02, 0.25, 0.25); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.3); },
+    crunch: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      for (var k = 0; k < 4; k++) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.05); var f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1200;
+        var g = c.createGain(); env(c, g, t + k * 0.14, 0.004, 0.4, 0.04); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + k * 0.14); } },
+    purr: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 1.6; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 220; var g = c.createGain(); g.gain.value = 0;
+      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 26; lg.gain.value = 0.5; lfo.connect(lg); lg.connect(g.gain);
+      var m = c.createGain(); env(c, m, t, 0.2, 0.9, dur - 0.2); s.connect(f); f.connect(g); g.connect(m); m.connect(c.destination); s.start(t); lfo.start(t); lfo.stop(t + dur); },
+    beep: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      var rum = c.createBufferSource(); rum.buffer = noiseBuffer(c, 2.6); var rf = c.createBiquadFilter(); rf.type = "lowpass"; rf.frequency.value = 120;
+      var rg = c.createGain(); env(c, rg, t, 0.3, 0.9, 2.2); rum.connect(rf); rf.connect(rg); rg.connect(c.destination); rum.start(t);
+      for (var k = 0; k < 4; k++) { var o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 1050;
+        env(c, g, t + 0.2 + k * 0.6, 0.01, 0.12, 0.28); o.connect(g); g.connect(c.destination); o.start(t + 0.2 + k * 0.6); o.stop(t + 0.55 + k * 0.6); } },
+    bins: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime;
+      [0, 0.35, 0.5, 0.95, 1.3].forEach(function (d, k) { var s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.25);
+        var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 300 + k * 140; f.Q.value = 4; var g = c.createGain(); env(c, g, t + d, 0.005, 0.6, 0.2);
+        s.connect(f); f.connect(g); g.connect(c.destination); s.start(t + d);
+        var o = c.createOscillator(), og = c.createGain(); o.type = "triangle"; o.frequency.value = 180 + k * 40; env(c, og, t + d, 0.005, 0.15, 0.18);
+        o.connect(og); og.connect(c.destination); o.start(t + d); o.stop(t + d + 0.25); }); },
+    angry: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(320, t); o.frequency.linearRampToValueAtTime(240, t + 0.35);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1400; env(c, g, t, 0.02, 0.18, 0.35); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.42); },
+    ding: function (ok) { var c = NK.audio(); if (!c) return; var t = c.currentTime; (ok ? [660, 880] : [330, 247]).forEach(function (fq, k) {
+      var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = fq; env(c, g, t + k * 0.12, 0.01, 0.2, 0.25); o.connect(g); g.connect(c.destination); o.start(t + k * 0.12); o.stop(t + k * 0.12 + 0.3); }); },
+    rumble: function (dur) { var c = NK.audio(); if (!c) return; dur = dur || 3; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, dur);
+      var f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(90, t); f.frequency.linearRampToValueAtTime(420, t + dur * 0.6);
+      var g = c.createGain(); env(c, g, t, 0.4, 0.9, dur - 0.4); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); },
+    tick: function (hi) { var c = NK.audio(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.value = hi ? 1320 : 880; env(c, g, t, 0.005, 0.18, 0.15); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.2); },
+    skid: function () { var c = NK.audio(); if (!c) return; var t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuffer(c, 0.4);
+      var f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(3000, t); f.frequency.linearRampToValueAtTime(1200, t + 0.35); f.Q.value = 3;
+      var g = c.createGain(); env(c, g, t, 0.01, 0.3, 0.35); s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }
+  };
+  /* tweens: time based (Low Power Mode safe) */
+  NK.ease = { lin: function (x) { return x; }, out: function (x) { return 1 - Math.pow(1 - x, 3); },
+              inout: function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+              back: function (x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); } };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+  var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+  NK.tween = function (ms, fn, ease, done) {
+    var t0 = now(); ease = ease || NK.ease.inout;
+    (function step() { var x = Math.min(1, (now() - t0) / ms); fn(ease(x), x); if (x < 1) raf(step); else if (done) done(); })();
+  };
+  NK.wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  NK.tw = function (ms, fn, ease) { return new Promise(function (r) { NK.tween(ms, fn, ease, r); }); };
+  NK.$ = function (id) { return document.getElementById(id); };
+  NK.show = function (id, on) { var e = NK.$(id); if (e) e.style.display = on ? "" : "none"; };
+  NK.place = function (id, x, y, s, rot, flip) { var e = NK.$(id); if (!e) return;
+    e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (rot || 0).toFixed(2) + ") scale(" + ((flip ? -1 : 1) * s).toFixed(3) + " " + s.toFixed(3) + ")"); };
+  NK.reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* mute button */
+  NK.initMute = function () { var b = NK.$("lyd"); if (!b) return;
+    function draw() { b.textContent = NK.muted ? "🔇" : "🔊"; b.setAttribute("aria-label", NK.muted ? "Slå på lyd" : "Slå av lyd"); }
+    draw(); b.addEventListener("click", function () { NK.setMuted(!NK.muted); draw(); if (!NK.muted) NK.sfx.mrrp(); }); };
+  window.NK = NK;
+})();
+</script>
+<script>
+(function () {
+  var NK = window.NK;
+  var RO = [["noffe", "Noffe"], ["loaf", "Noffe i brødmodus"], ["astro", "Astro-Noffe"], ["tre", "Juletre-Noffe"], ["frode", "Frode"], ["meis", "Kjøttmeisen"], ["krake", "Kråka"], ["rampil", "Rampil"], ["kalv", "Reinkalven"], ["rein", "Reinsdyret"], ["stjerna", "Stjerna"]], BX = {"noffe": [-135, -237, 219, 242], "loaf": [-120, -158, 240, 173], "astro": [-135, -248, 229, 253], "tre": [-112, -211, 198, 218], "frode": [-142, -237, 246, 248], "meis": [-35, -66, 84, 67], "krake": [-35, -40, 70, 41], "rampil": [-37, -158, 87, 163], "kalv": [-106, -171, 180, 171], "rein": [-106, -218, 180, 218], "stjerna": [-57, -120, 114, 109], "human": [-42, -92, 70, 96]}, LOOK = {"bg": "#22304f", "ink": "#eef2fa", "soft": "#c9d5ea"}, HSK = "noffe-yatzy-hs", OLC = "#2a2118";
+  /* rows: key, label, max, AI baseline (what the row is usually worth when you go for it) */
+  var CAT = [["par", "Ett par", 12, 7], ["topar", "To par", 22, 12], ["tre", "Tre like", 18, 9], ["fire", "Fire like", 24, 6],
+             ["liten", "Liten straight", 15, 4], ["stor", "Stor straight", 20, 4], ["hus", "Hus", 28, 8], ["sjanse", "Sjanse", 30, 20], ["yatzy", "Yatzy", 50, 3]];
+  var NC = CAT.length;
+  var N = 2, seats = [{ h: true }], active = 1, state = "idle", run = 0, cur = 0, turnNo = 0, dice = [0, 0, 0, 0, 0], held = [false, false, false, false, false],
+      left = 3, sel = -1, sheet = [], stats = { rolls: 0, faces: [0, 0, 0, 0, 0, 0, 0] }, momLog = [], speed = 1;
+  function $(id) { return NK.$(id); }
+  /* speech bubble with tail and reading time (port of the boys' runtime); short AI exclamations only */
+  var said = {};
+  NK.say = function (id, x, y, text, w) { var gEl = NK.$(id); if (!gEl) return;
+    var lines = String(text).split("|"); w = w || 220; var h = 16 + lines.length * 24;
+    var bx = Math.max(6, Math.min(394 - w, x - w / 2)), by = Math.max(4, y - h - 14);
+    var tail = "M" + (x - 10) + " " + (by + h - 2) + " L" + x + " " + (y - 2) + " L" + (x + 12) + " " + (by + h - 2) + "Z";
+    var o = '<rect x="' + bx + '" y="' + by + '" width="' + w + '" height="' + h + '" rx="16" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6"/>' +
+            '<path d="' + tail + '" fill="#fffdf6" stroke="#2a2118" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<rect x="' + (x - 9) + '" y="' + (by + h - 5) + '" width="20" height="6" fill="#fffdf6"/>';
+    for (var i = 0; i < lines.length; i++) o += '<text x="' + (bx + w / 2) + '" y="' + (by + 30 + i * 24) + '" text-anchor="middle" font-family="Patrick Hand" font-size="20" fill="#2a2118"></text>';
+    gEl.innerHTML = o; var tt = gEl.querySelectorAll("text"); for (i = 0; i < lines.length; i++) tt[i].textContent = lines[i]; gEl.style.display = "";
+    var old = said[id]; if (old) old.waiters.forEach(function (f) { f(); });
+    said[id] = { t: Date.now(), d: Math.max(2200, 900 + 66 * String(text).replace(/\|/g, " ").length), waiters: [] };
+    if (!gEl._nkTap && gEl.addEventListener) { gEl._nkTap = true;            /* tap the bubble -> on at once */
+      gEl.addEventListener("click", function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); var s = said[id]; if (s) { s.d = 0; var ww = s.waiters; s.waiters = []; ww.forEach(function (f) { f(); }); } }); } };
+  NK.hush = function (id) { NK.show(id, false); };
+  NK.read = function (id, extra) { var s = said[id], lft = s ? s.t + s.d - Date.now() : 0, ms = Math.max(0, lft + (extra || 0));
+    return new Promise(function (res) { var done = false; function fin() { if (!done) { done = true; res(); } } setTimeout(fin, ms); if (s) s.waiters.push(fin); }); };
+  NK.lockScroll = function () {};
+  var SFX = { ring: function () { NK.sfx.ding(true); }, pop: function () { NK.sfx.tick(true); } };
+  function txt(id, s) { var e = $(id); if (e) e.textContent = s; }
+  function wait(ms) { return NK.wait(ms * speed); }
+  function lab(k) { for (var i = 0; i < RO.length; i++) if (RO[i][0] === k) return RO[i][1]; return k; }
+  function seatName(i) { var s = seats[i]; return s.h ? "Spiller " + (humanNo(i)) : lab(s.k); }
+  function humanNo(i) { var n = 0; for (var j = 0; j <= i; j++) if (seats[j].h) n++; return n; }
+  function useK(k, cx, foot, hmax, wmax) { var b = BX[k], hh = Math.min(hmax, wmax * b[3] / b[2]), ww = hh * b[2] / b[3];
+    return '<use href="#ch-' + k + '"' + (k === "krake" ? ' filter="url(#lys)"' : "") + ' x="' + (cx - ww / 2).toFixed(1) + '" y="' + (foot - hh).toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + hh.toFixed(1) + '"/>'; }
+  function T(x, y, s, size, fill, anchor, extra) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || "middle") + '" font-family="Patrick Hand" font-size="' + size + '" fill="' + (fill || OLC) + '"' + (extra || "") + '>' + s + '</text>'; }
+  function best() { try { return parseInt(window.localStorage.getItem(HSK) || "0", 10) || 0; } catch (e) { return 0; } }
+  function saveBest(v) { try { window.localStorage.setItem(HSK, String(v)); } catch (e) {} }
+
+  /* ---------- fair dice ---------- */
+  var cr = window.crypto && window.crypto.getRandomValues ? window.crypto : null;
+  function r6() { if (cr) { var a = new Uint8Array(1); do { cr.getRandomValues(a); } while (a[0] >= 252); return a[0] % 6 + 1; }
+    return 1 + Math.floor(Math.random() * 6); }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+
+  /* ---------- scoring ---------- */
+  function sc(c, d) {
+    var n = [0, 0, 0, 0, 0, 0, 0], s = 0, v, i; for (i = 0; i < 5; i++) { n[d[i]]++; s += d[i]; }
+    switch (c) {
+      case 0: for (v = 6; v >= 1; v--) if (n[v] >= 2) return 2 * v; return 0;
+      case 1: var p = []; for (v = 6; v >= 1; v--) if (n[v] >= 2) p.push(v); return p.length >= 2 ? 2 * (p[0] + p[1]) : 0;
+      case 2: for (v = 6; v >= 1; v--) if (n[v] >= 3) return 3 * v; return 0;
+      case 3: for (v = 6; v >= 1; v--) if (n[v] >= 4) return 4 * v; return 0;
+      case 4: return n[1] === 1 && n[2] === 1 && n[3] === 1 && n[4] === 1 && n[5] === 1 ? 15 : 0;
+      case 5: return n[2] === 1 && n[3] === 1 && n[4] === 1 && n[5] === 1 && n[6] === 1 ? 20 : 0;
+      case 6: var th = 0, tw = 0; for (v = 1; v <= 6; v++) { if (n[v] === 3) th = v; if (n[v] === 2) tw = v; } return th && tw ? s : 0;
+      case 7: return s;
+      case 8: for (v = 1; v <= 6; v++) if (n[v] === 5) return 50; return 0;
+    } return 0;
+  }
+  function open(p) { var o = []; for (var c = 0; c < NC; c++) if (sheet[p][c] == null) o.push(c); return o; }
+  function total(p) { var t = 0; for (var c = 0; c < NC; c++) t += sheet[p][c] || 0; return t; }
+
+  /* ---------- AI: holds by one-step exact expectation ---------- */
+  function val(d, op) { var b = -1e9; for (var i = 0; i < op.length; i++) { var c = op[i], v = sc(c, d) - CAT[c][3]; if (v > b) b = v; } return b; }
+  function expect(kept, op) { var m = 5 - kept.length, d = kept.slice(), tot = 0, cnt = 0;
+    (function rec(k) { if (k === m) { tot += val(d, op); cnt++; return; } for (var v = 1; v <= 6; v++) { d.push(v); rec(k + 1); d.pop(); } })(0);
+    return tot / cnt; }
+  function aiMask(op) { var bestV = -1e9, bm = 31, seen = {};
+    for (var mask = 31; mask >= 0; mask--) { var kept = []; for (var i = 0; i < 5; i++) if (mask >> i & 1) kept.push(dice[i]);
+      var key = kept.slice().sort().join(""); if (seen[key]) continue; seen[key] = 1;
+      var v = mask === 31 ? val(dice, op) : expect(kept, op); if (v > bestV + 1e-9) { bestV = v; bm = mask; } }
+    return bm; }
+  function aiPick(op) { var b = null, bv = -1e9; op.forEach(function (c) { var s = sc(c, dice), v = s - CAT[c][3] + s * 1e-3; if (v > bv) { bv = v; b = c; } }); return b; }
+
+  /* ---------- Stjerna (like the mother in the boys' game): always top 25 % of the row, but it must look like luck ---------- */
+  var ALL = null;
+  function allHands() { if (ALL) return ALL; ALL = []; for (var a = 1; a <= 6; a++) for (var b = 1; b <= 6; b++) for (var c = 1; c <= 6; c++) for (var d = 1; d <= 6; d++) for (var e = 1; e <= 6; e++) ALL.push([a, b, c, d, e]); return ALL; }
+  function thr(c) { return Math.ceil(CAT[c][2] * 0.75 - 1e-9); }
+  function momTarget(c) { var t = thr(c), cand = allHands().filter(function (d) { return sc(c, d) >= t; }); return cand[rnd(cand.length)].slice(); }
+  function minus(a, b) { var r = a.slice(); b.forEach(function (v) { var i = r.indexOf(v); if (i >= 0) r.splice(i, 1); }); return r; }
+
+  /* ---------- drawing ---------- */
+  var PIP = { 1: [[29, 29]], 2: [[16, 16], [42, 42]], 3: [[16, 16], [29, 29], [42, 42]], 4: [[16, 16], [42, 16], [16, 42], [42, 42]],
+              5: [[16, 16], [42, 16], [29, 29], [16, 42], [42, 42]], 6: [[16, 14], [42, 14], [16, 29], [42, 29], [16, 44], [42, 44]] };
+  function drawDie(i) { var v = dice[i], g = $("dp" + i), r = $("dr" + i), t = $("dt" + i); if (!g) return;
+    var o = ""; if (v) PIP[v].forEach(function (p) { o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.6" fill="' + (v === 1 ? "#c0392b" : OLC) + '"/>'; });
+    else o = T(29, 40, "?", 30, "#c9bfae");
+    g.innerHTML = o;
+    if (r) { r.setAttribute("fill", held[i] ? "#fff3b0" : "#fff"); r.setAttribute("stroke", held[i] ? "#c0392b" : OLC); r.setAttribute("stroke-width", held[i] ? "4" : "2.6"); }
+    if (t) t.setAttribute("transform", "translate(" + (27 + i * 72) + " " + (held[i] ? 332 : 342) + ")");
+    NK.show("dh" + i, !!held[i]); }
+  function drawDice() { for (var i = 0; i < 5; i++) drawDie(i); }
+  function colX(p) { var w = (392 - 128) / N; return 128 + w * p + w / 2; }
+  function drawTab() {
+    var w = (392 - 128) / N, o = "", humanTurn = state === "play" && seats[cur].h, thrown = left < 3;
+    if (state === "play" || state === "over") o += '<rect x="' + (128 + w * cur + 2) + '" y="8" width="' + (w - 4) + '" height="298" rx="8" fill="' + (state === "play" ? "#fff0b8" : "none") + '"/>';
+    for (var p = 0; p < N; p++) { var s = seats[p], cx = colX(p);
+      o += s.h ? useK("human", cx, 44, 34, 40) + T(cx, 54, "S" + humanNo(p), 13, "#7a6a55") : useK(s.k, cx, 52, 42, w - 8); }
+    o += T(14, 40, "Juleyatzy", 22, "#c0392b", "start");
+    for (var c = 0; c < NC; c++) { var y = 58 + c * 24;
+      o += '<rect class="trykk" data-row="' + c + '" x="6" y="' + y + '" width="388" height="24" fill="' + (c === sel && humanTurn ? "#c8f0cd" : (c % 2 ? "#f6efe0" : "#fffdf6")) + '" fill-opacity="' + (c === sel && humanTurn ? 1 : 0.55) + '"/>';
+      o += T(14, y + 18, CAT[c][1], 17, OLC, "start", ' pointer-events="none"');
+      for (p = 0; p < N; p++) { var v = sheet[p] ? sheet[p][c] : null;
+        if (v != null) o += T(colX(p), y + 18, v === 0 ? "–" : v, 18, OLC, "middle", ' pointer-events="none"');
+        else if (humanTurn && p === cur && thrown) o += T(colX(p), y + 18, sc(c, dice), 17, c === sel ? "#1e7a33" : "#a89a82", "middle", ' pointer-events="none" font-style="italic"'); } }
+    var ys = 58 + NC * 24;
+    o += '<path d="M6 ' + ys + ' L394 ' + ys + '" stroke="' + OLC + '" stroke-width="2"/>';
+    o += T(14, ys + 21, "Sum", 19, OLC, "start", ' font-weight="bold"');
+    for (p = 0; p < N; p++) o += T(colX(p), ys + 21, sheet[p] ? total(p) : 0, 19, OLC, "middle", ' font-weight="bold"');
+    var g = $("tab"); if (g) g.innerHTML = o;
+  }
+  function buttons() {
+    var humanTurn = state === "play" && seats[cur].h;
+    NK.show("kast", humanTurn); NK.show("skriv", humanTurn && sel >= 0 && left < 3);
+    if (humanTurn) {
+      txt("kast-t", left === 3 ? "Kast!" : left > 0 ? "Kast igjen (" + left + ")" : "Ingen kast igjen");
+      var r = $("kast-r"); if (r) r.setAttribute("fill", left > 0 ? "#ffd84a" : "#d9d2c4");
+      if (sel >= 0) txt("skriv-t", "Skriv " + sc(sel, dice));
+      txt("hint", left === 3 ? "" : sel >= 0 ? CAT[sel][1] + ": " + sc(sel, dice) + " poeng – trykk Skriv" : left > 0 ? "Trykk på terninger du vil beholde · velg en rad i tabellen" : "Velg en rad i tabellen");
+    } else txt("hint", "");
+  }
+  function aiAvatar(on) { var g = $("aiav"); if (!g) return; g.innerHTML = on && !seats[cur].h ? useK(seats[cur].k, 62, 596, 150, 110) : ""; }
+
+  /* ---------- turns ---------- */
+  async function rollAnim(my) {
+    NK.sfx.tick(); for (var f = 0; f < 6; f++) { for (var i = 0; i < 5; i++) if (!held[i]) { dice[i] = 1 + rnd(6); drawDie(i); } await wait(70); if (run !== my) return false; NK.sfx.tick(f % 2 === 0); }
+    return true; }
+  async function throwFair(my) { if (!(await rollAnim(my))) return false;
+    for (var i = 0; i < 5; i++) if (!held[i]) { dice[i] = r6(); stats.faces[dice[i]]++; stats.rolls++; }
+    left--; drawDice(); return true; }
+  function startTurn() {
+    dice = [0, 0, 0, 0, 0]; held = [false, false, false, false, false]; left = 3; sel = -1; drawDice();
+    txt("status", seats[cur].h ? seatName(cur) + " sin tur" + (N > 1 && seats.filter(function (s) { return s.h; }).length > 1 ? " – gi telefonen videre!" : "") : seatName(cur) + " kaster …");
+    drawTab(); buttons(); aiAvatar(true);
+    if (!seats[cur].h) aiTurn(run);
+  }
+  function write(c) {
+    var v = sc(c, dice); sheet[cur][c] = v; sel = -1;
+    if (v === 50) SFX.ring(); else if (v) NK.sfx.ding(true); else SFX.pop();
+    txt("status", seatName(cur) + ": " + CAT[c][1] + " = " + (v || "strøket"));
+  }
+  async function next(my) {
+    drawTab(); buttons(); await wait(900); if (run !== my) return;
+    turnNo++; if (turnNo >= N * NC) { end(); return; }
+    cur = (cur + 1) % N; NK.hush("snakk"); startTurn();
+  }
+  var LINES = { good: ["Ja!", "Sånn skal det være!", "Toppen!", "Yes!", "Det likte jeg!"], zero: ["Æsj …", "Den må jeg stryke.", "Neste gang!", "Uffda."],
+    yatzy: ["YATZY!!!", "Fem like! YATZY!"], sloth: ["Brødmodus … orker … ikke … kaste …", "Det … holder …"],
+    mom: ["Å, se der!", "Terningene er snille med meg i dag.", "Så heldig, da!", "Det var da litt flaks.", "Hm, ikke verst."] };
+  function pickL(a) { return a[rnd(a.length)]; }
+  async function sayAI(s, my) { NK.say("snakk", 170, 520, s, 230); SFX.pop(); await NK.read("snakk", 200); if (run !== my) return; NK.hush("snakk"); }
+  async function aiTurn(my) {
+    var k = seats[cur].k, op = open(cur), c, line = null;
+    await wait(500); if (run !== my) return;
+    if (k === "stjerna") {
+      c = op[rnd(op.length)]; var Tg = momTarget(c), n = Math.random() < 0.06 ? 1 : (Math.random() < 0.45 ? 2 : 3);
+      for (var t = 1; t <= 3; t++) {
+        var free = []; for (var i = 0; i < 5; i++) if (!held[i]) free.push(i);
+        var keptV = []; for (i = 0; i < 5; i++) if (held[i]) keptV.push(dice[i]);
+        var need = minus(Tg, keptV), out = [];
+        if (t >= n) out = need.slice().sort(function () { return Math.random() - 0.5; });
+        else { for (i = 0; i < free.length; i++) out.push(r6());
+          var force = 1 + rnd(Math.max(1, Math.floor(need.length / 2))), pool = need.slice();
+          for (var f = 0; f < force && pool.length; f++) { var j = rnd(pool.length), pos = rnd(out.length); out[pos] = pool[j]; pool.splice(j, 1); } }
+        if (!(await rollAnim(my))) return;
+        for (i = 0; i < free.length; i++) dice[free[i]] = out[i];
+        left--; drawDice();
+        var rest = minus(Tg, keptV), done = true;                       /* hold every die that is part of the target hand */
+        for (i = 0; i < free.length; i++) { var q = rest.indexOf(dice[free[i]]); if (q >= 0) { held[free[i]] = true; rest.splice(q, 1); } else done = false; }
+        if (done) { held = [false, false, false, false, false]; break; }
+        await wait(650); if (run !== my) return; drawDice(); await wait(450); if (run !== my) return;
+      }
+      momLog.push([c, sc(c, dice)]);
+      if (Math.random() < 0.4) line = pickL(LINES.mom);
+    } else {
+      for (var t2 = 1; t2 <= 3; t2++) {
+        if (!(await throwFair(my))) return;
+        if (t2 === 3) break;
+        await wait(450); if (run !== my) return;
+        var m = aiMask(op);
+        if (k === "loaf" && t2 === 1 && Math.random() < 0.5) { m = 31; line = pickL(LINES.sloth); }
+        if (m === 31) break;
+        for (i = 0; i < 5; i++) held[i] = !!(m >> i & 1); drawDice(); await wait(700); if (run !== my) return;
+      }
+      held = [false, false, false, false, false]; drawDice();
+      c = aiPick(op);
+      var v = sc(c, dice); if (!line) line = v === 50 ? pickL(LINES.yatzy) : v === 0 ? (Math.random() < 0.6 ? pickL(LINES.zero) : null) : v >= thr(c) ? (Math.random() < 0.5 ? pickL(LINES.good) : null) : null;
+    }
+    await wait(350); if (run !== my) return;
+    write(c); drawTab();
+    if (line) await sayAI(line, my); if (run !== my) return;
+    next(my);
+  }
+  async function humanThrow() { if (state !== "play" || !seats[cur].h || left <= 0 || busy) return; busy = true; var my = run; sel = -1; buttons();
+    var ok = await throwFair(my); busy = false; if (!ok) return; drawTab(); buttons(); }
+  var busy = false;
+  function tapDie(i) { if (state !== "play" || !seats[cur].h || left === 3 || left === 0 || busy) return; held[i] = !held[i]; drawDie(i); NK.sfx.tick(true); }
+  function tapRow(c) { if (state !== "play" || !seats[cur].h || left === 3 || busy || sheet[cur][c] != null) return;
+    if (sel === c) { doWrite(); return; } sel = c; SFX.pop(); drawTab(); buttons(); }
+  function doWrite() { if (sel < 0 || busy) return; var my = run; write(sel); held = [false, false, false, false, false]; drawDice(); NK.show("kast", false); NK.show("skriv", false); txt("hint", ""); next(my); }
+
+  /* ---------- setup ---------- */
+  function drawSetup() {
+    var o = '<rect width="400" height="600" fill="' + LOOK.bg + '"/>' + T(200, 40, "Juleyatzy", 32, "#ffd84a") + T(200, 66, "Hvem skal være med?", 18, LOOK.ink);
+    o += T(60, 108, "Antall:", 19, LOOK.ink, "middle");
+    for (var n = 2; n <= 4; n++) { var x = 120 + (n - 2) * 70, on = n === N;
+      o += '<g class="trykk" data-n="' + n + '"><rect x="' + (x - 26) + '" y="84" width="52" height="40" rx="12" fill="' + (on ? "#ffd84a" : "#2f3f66") + '" stroke="' + OLC + '" stroke-width="2.4"/>' +
+           T(x, 112, n, 24, on ? OLC : "#e8eef8", "middle", ' pointer-events="none"') + '</g>'; }
+    for (var i = 0; i < 4; i++) { if (i >= N) continue; var y = 136 + i * 50, s = seats[i], on2 = i === active;
+      o += '<g class="trykk" data-seat="' + i + '"><rect x="20" y="' + y + '" width="360" height="44" rx="12" fill="' + (on2 ? "#3d5a87" : "#2f3f66") + '" stroke="' + (on2 ? "#ffd84a" : "#4a5d8a") + '" stroke-width="' + (on2 ? 3.4 : 2) + '"/>' +
+           useK(s.h ? "human" : s.k, 52, y + 42, 38, 46) + T(84, y + 29, (i === 0 ? "Spiller 1 (deg)" : s.h ? "Spiller " + humanNo(i) + " – menneske" : lab(s.k)), 19, "#e8eef8", "start", ' pointer-events="none"') + '</g>'; }
+    var gy = 352; o += T(200, gy, N > 1 ? "Trykk på en plass – og så på hvem som skal sitte der" : "", 15, LOOK.soft);
+    var tiles = [["human", "Menneske"]].concat(RO), cols = 6, tw = 62;
+    tiles.forEach(function (t, j) { var cx = 200 + (j % cols - (cols - 1) / 2) * tw, ty = gy + 8 + Math.floor(j / cols) * 60, taken = false;
+      for (var q = 1; q < N; q++) if (!seats[q].h && seats[q].k === t[0] && q !== active) taken = true;
+      var mine = active > 0 && (t[0] === "human" ? seats[active].h : seats[active].k === t[0]);
+      o += '<g class="trykk" data-tile="' + t[0] + '" role="button" aria-label="' + t[1] + '"><rect x="' + (cx - 28) + '" y="' + ty + '" width="56" height="56" rx="10" fill="' + (mine ? "#4b6a3a" : "#2f3f66") + '" stroke="' + (mine ? "#ffd84a" : "#4a5d8a") + '" stroke-width="' + (mine ? 3 : 1.6) + '"' + (taken ? ' opacity=".35"' : "") + '/>' +
+           '<g' + (taken ? ' opacity=".35"' : "") + ' pointer-events="none">' + useK(t[0], cx, ty + 52, 48, 50) + '</g>' + (t[0] === "human" ? T(cx, ty + 54, "menneske", 11, "#ffd84a", "middle", ' pointer-events="none"') : "") + '</g>'; });
+    o += '<g class="trykk" data-go="1"><rect x="120" y="548" width="160" height="46" rx="16" fill="#ffd84a" stroke="' + OLC + '" stroke-width="2.6"/>' + T(200, 579, "Start!", 24, OLC, "middle", ' pointer-events="none"') + '</g>';
+    var g = $("opp"); if (g) g.innerHTML = o;
+  }
+  function defaultSeats() { var pool = RO.map(function (r) { return r[0]; }); seats = [{ h: true }];
+    for (var i = 1; i < 4; i++) { var j = rnd(pool.length); seats.push({ k: pool[j] }); pool.splice(j, 1); } }
+  function setN(n) { N = n; if (active >= N) active = 1; SFX.pop(); drawSetup(); }
+  function setSeat(i) { if (i < 1 || i >= N) return; active = i; SFX.pop(); drawSetup(); }
+  function setTile(k) { if (active < 1) return;
+    if (k === "human") seats[active] = { h: true };
+    else { for (var q = 1; q < 4; q++) if (q !== active && !seats[q].h && seats[q].k === k) seats[q] = seats[active].h ? { k: freeChar(k) } : { k: seats[active].k };
+      seats[active] = { k: k }; }
+    SFX.pop(); active = active + 1 < N ? active + 1 : 1; drawSetup(); }
+  function freeChar(not) { var used = {}; seats.forEach(function (s) { if (!s.h) used[s.k] = 1; }); used[not] = 1;
+    for (var i = 0; i < RO.length; i++) if (!used[RO[i][0]]) return RO[i][0]; return RO[0][0]; }
+  function showSetup() { state = "setup"; run++; NK.hush("snakk"); NK.show("slutt", false); NK.show("opp", true); drawSetup(); NK.lockScroll(false); }
+
+  /* ---------- game ---------- */
+  function startGame() {
+    NK.audio(); run++; state = "play"; NK.show("opp", false); NK.show("slutt", false); NK.hush("snakk");
+    seats = seats.slice(0, N).concat(seats.slice(N)); sheet = []; for (var p = 0; p < N; p++) { var r = []; for (var c = 0; c < NC; c++) r.push(null); sheet.push(r); }
+    cur = 0; turnNo = 0; momLog = []; SFX.ring(); startTurn();
+  }
+  function end() {
+    state = "over"; run++; aiAvatar(false); NK.show("kast", false); NK.show("skriv", false); txt("hint", ""); drawTab();
+    var res = []; for (var p = 0; p < N; p++) res.push({ p: p, s: total(p) }); res.sort(function (a, b) { return b.s - a.s; });
+    var hb = 0; res.forEach(function (r) { if (seats[r.p].h) hb = Math.max(hb, r.s); });
+    var b = best(), rec = hb > b; if (rec) saveBest(hb);
+    var tie = res.length > 1 && res[0].s === res[1].s, w = seats[res[0].p];
+    var title = tie ? "Uavgjort på toppen!" : w.h ? seatName(res[0].p) + " vinner!" : w.k === "stjerna" ? "Stjerna vinner! ✨" : lab(w.k) + " vinner!";
+    var o = '<rect x="30" y="70" width="340" height="' + (170 + N * 52) + '" rx="20" fill="#fffdf6" stroke="' + OLC + '" stroke-width="3"/>' + T(200, 110, title, 26, "#c0392b");
+    res.forEach(function (r, i) { var y = 130 + i * 52, s = seats[r.p];
+      o += T(62, y + 34, (i + 1) + ".", 22, OLC) + useK(s.h ? "human" : s.k, 110, y + 48, 46, 50) + T(144, y + 32, seatName(r.p), 19, OLC, "start") + T(338, y + 32, r.s, 24, OLC, "end"); });
+    var yb = 140 + N * 52;
+    o += T(200, yb, rec ? "NY REKORD: " + hb + " ⭐" : "Rekord: " + Math.max(b, hb), 18, "#7a6a55");
+    o += '<g class="trykk" data-again="1"><rect x="46" y="' + (yb + 16) + '" width="148" height="46" rx="14" fill="#ffd84a" stroke="' + OLC + '" stroke-width="2.4"/>' + T(120, yb + 46, "Spill igjen", 21, OLC, "middle", ' pointer-events="none"') + '</g>';
+    o += '<g class="trykk" data-setup="1"><rect x="206" y="' + (yb + 16) + '" width="148" height="46" rx="14" fill="#cfe3f5" stroke="' + OLC + '" stroke-width="2.4"/>' + T(280, yb + 46, "Nytt oppsett", 21, OLC, "middle", ' pointer-events="none"') + '</g>';
+    var g = $("slutt"); if (g) g.innerHTML = o; NK.show("slutt", true); SFX.ring();
+    txt("status", "Ferdig spilt!");
+    if (!w.h && w.k === "stjerna" && !tie) { var my = run; setTimeout(function () { if (run === my) NK.say("snakk", 200, 66, "Takk for at jeg fikk være med!|Én runde til?", 240); }, 600); }
+  }
+
+  /* ---------- wiring ---------- */
+  function play() { var b = $("start"); if (b) b.style.display = "none";
+    var t = document.querySelectorAll(".tekst"); for (var i = 0; i < t.length; i++) t[i].classList.add("vis"); NK.audio(); showSetup(); }
+  function attr(ev, a) { var t = ev && ev.target; var e = t && t.closest ? t.closest("[" + a + "]") : null; return e ? e.getAttribute(a) : null; }
+  if (window.NK_TEST) window.NK_TEST.yatzy = {
+    st: function () { return { state: state, N: N, cur: cur, turnNo: turnNo, dice: dice, held: held, left: left, sheet: sheet, seats: seats, stats: stats, momLog: momLog }; },
+    setup: function (n, ks) { N = n; seats = [{ h: true }].concat(ks.map(function (k) { return k === "human" ? { h: true } : { k: k }; })); while (seats.length < 4) seats.push({ k: RO[0][0] }); },
+    start: function () { startGame(); }, speed: function (f) { speed = f; }, sc: sc, thr: thr,
+    throwH: humanThrow, hold: tapDie, row: tapRow, write: doWrite };
+  window.addEventListener("DOMContentLoaded", function () {
+    NK.initMute(); defaultSeats(); drawDice(); drawTab();
+    var b = $("start"); if (b) b.addEventListener("click", play);
+    var k = $("kast"); if (k) k.addEventListener("click", humanThrow);
+    var s = $("skriv"); if (s) s.addEventListener("click", doWrite);
+    for (var i = 0; i < 5; i++) (function (j) { var d = $("d" + j); if (d) d.addEventListener("click", function () { tapDie(j); }); })(i);
+    var tb = $("tab"); if (tb) tb.addEventListener("click", function (ev) { var r = attr(ev, "data-row"); if (r != null) tapRow(+r); });
+    var op = $("opp"); if (op) op.addEventListener("click", function (ev) { var v;
+      if ((v = attr(ev, "data-n")) != null) setN(+v); else if ((v = attr(ev, "data-seat")) != null) setSeat(+v);
+      else if ((v = attr(ev, "data-tile")) != null) setTile(v); else if (attr(ev, "data-go") != null) startGame(); });
+    var sl = $("slutt"); if (sl) sl.addEventListener("click", function (ev) { if (attr(ev, "data-again") != null) startGame(); else if (attr(ev, "data-setup") != null) showSetup(); });
+  });
+})();
+</script>
+</body></html>
